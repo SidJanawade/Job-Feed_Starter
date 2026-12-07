@@ -5,6 +5,6 @@
 4. **Added:** `search(jobs, city, role_contains, fresher_only)` and `GET /jobs?city=&q=` (Flask, plain JSON list, newest first).
 5. **Extras (in `extras.py`, they never change what `search` returns):** `/jobs` also takes `since`, `limit`, `offset` (total in `X-Total-Count`), plus `/cities`, `/audit` (what cleaning fixed), `/feed.xml` (Atom feed).
 6. **Threw away:** a `{count, jobs}` wrapper (brief says return JSON, so a plain list), fuzzy/typo search (would change what "contains" means), `utm_` stripping.
-7. **Could not do:** deploy. No network in my environment, so it is untested on a live host. `Procfile` and `requirements.txt` are ready for Render.
+7. **Deployed:** https://job-feed-starter-pgkf.onrender.com (Render free tier, so the first request after idle can take ~30s). Tried only by hand, no load testing.
 8. **Limits:** "same company + title + city" is my definition of a duplicate, so real postings with different URLs get merged. `since` counts back from the newest post in the data (2026-11-30), not today. Only 4 city aliases are known.
 9. **AI use:** built with Claude. Prompts are in the form. `pytest -q`: 3 original + 13 new tests pass.
